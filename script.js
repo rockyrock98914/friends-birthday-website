@@ -1,373 +1,408 @@
-// ===============================
-// PAGE CHANGE
-// ===============================
+// -----------------------------
+// PAGE NAVIGATION
+// -----------------------------
 
-function goToPage(pageId, choice = null) {
+function showPage(pageId) {
+    const pages = document.querySelectorAll(".page");
 
-    document
-        .querySelectorAll(".page")
-        .forEach(page => page.classList.remove("active"));
+    pages.forEach((page) => {
+        page.classList.remove("active");
+    });
 
-    const target =
-        document.getElementById(
-            typeof pageId === "string"
-                ? pageId
-                : `page${pageId}`
-        );
+    const targetPage = document.getElementById(pageId);
 
-    if (target) {
-
-        target.classList.add("active");
-
-        window.scrollTo({
-            top:0,
-            behavior:"smooth"
-        });
-
+    if (targetPage) {
+        targetPage.classList.add("active");
     }
 
-
-    // ==========================
-    // PAGE 3
-    // ==========================
-
-    if(pageId===3){
-
-        document
-        .getElementById("page3Text")
-        .textContent=
-
-        "Agar aapne YES choose kiya, toh main samajh gaya ki kabhi-kabhi maine aapko call karke pareshaan kiya. Uske liye dil se sorry. Agar aapne NO choose kiya, toh matlab maine itna disturb nahi kiya jitna mujhe lagta tha. Dono cases me, aap mere liye hamesha special rahogi. 💗";
-
-    }
-
-
-
-    // ==========================
-    // PAGE 5
-    // ==========================
-
-    if(pageId===5){
-
-        document
-        .getElementById("page5Text")
-        .textContent=
-
-        choice==="yes"
-
-        ?
-
-        "Thank you... 💖 Agar aap mujhe good boy samajhti ho toh ye mere liye bohot special baat hai. Main hamesha aur better banne ki koshish karunga."
-
-        :
-
-        "Agar aapko lagta hai ki main abhi good boy nahi hu toh bhi main improve karunga. Aapki opinion mere liye bohot important hai. 🤍";
-
-    }
-
-
-
-    // ==========================
-    // PAGE 7
-    // ==========================
-
-    if(pageId===7){
-
-        if(choice==="yes"){
-
-            document
-            .getElementById("page7Title")
-            .textContent="Thank You 💖";
-
-            document
-            .getElementById("page7Text")
-            .textContent=
-
-            "Aapne mujhe maaf kar diya... Iske liye dil se thank you. Main future me aur careful rahunga. 🌸";
-
-        }
-
-        else{
-
-            document
-            .getElementById("page7Title")
-            .textContent="I Understand 🤍";
-
-            document
-            .getElementById("page7Text")
-            .textContent=
-
-            "Agar aap abhi maaf nahi karna chahti toh bhi main aapke decision ki respect karta hu. Main wait karunga jab tak aap comfortable feel karo.";
-
-        }
-
-    }
-
-}
-// ====================================
-// FLOATING HEARTS
-// ====================================
-
-function createHearts(){
-
-    const container=document.querySelector(".hearts");
-
-    if(!container) return;
-
-    for(let i=0;i<22;i++){
-
-        const heart=document.createElement("div");
-
-        heart.className="heart";
-
-        heart.style.left=Math.random()*100+"%";
-
-        heart.style.animationDuration=
-        (6+Math.random()*5)+"s";
-
-        heart.style.animationDelay=
-        Math.random()*4+"s";
-
-        heart.style.opacity=
-        .3+Math.random()*.7;
-
-        heart.style.transform=
-        `scale(${0.6+Math.random()}) rotate(45deg)`;
-
-        container.appendChild(heart);
-
-    }
-
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 
+// -----------------------------
+// PAGE 2 - YES / NO GAME
+// -----------------------------
 
-// ====================================
-// FLOATING SPARKLES
-// ====================================
+let noClicks = 0;
 
-function createSparkles(){
+const noMessages = [
+    "Achha?! Soch le ek baar 😭",
+    "NO chhota kyu ho raha hai? 😂",
+    "Ab bhi NO?! Ye cheating hai 😒",
+    "Last warning madam ji 👀",
+    "Bas! NO ka quota khatam 😂"
+];
 
-    const container=document.querySelector(".sparkles");
+function tryNo() {
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const reaction = document.getElementById("noReaction");
 
-    if(!container) return;
+    noClicks++;
 
-    const icons=["✨","🌸","💖","🎀","🐾"];
+    reaction.textContent =
+        noMessages[Math.min(noClicks - 1, noMessages.length - 1)];
 
-    for(let i=0;i<25;i++){
+    const noScale = Math.max(0.18, 1 - noClicks * 0.16);
+    const yesScale = 1 + noClicks * 0.16;
 
-        const s=document.createElement("div");
+    noBtn.style.transform = `scale(${noScale})`;
+    yesBtn.style.transform = `scale(${yesScale})`;
 
-        s.className="sparkle";
+    if (noClicks >= 5) {
+        noBtn.style.display = "none";
 
-        s.innerHTML=
-        icons[Math.floor(Math.random()*icons.length)];
+        reaction.textContent =
+            "NO option hi uda diya 😌 Ab batao 😂";
 
-        s.style.left=Math.random()*100+"%";
-
-        s.style.top=Math.random()*100+"%";
-
-        s.style.animationDelay=
-        Math.random()*4+"s";
-
-        s.style.fontSize=
-        (12+Math.random()*16)+"px";
-
-        container.appendChild(s);
-
+        yesBtn.textContent =
+            "YES, TU ACHHA BHAI HAI 😂💗";
     }
+}
 
+function acceptYes() {
+    createConfetti(80);
+
+    setTimeout(() => {
+        showPage("page3");
+    }, 650);
 }
 
 
+// -----------------------------
+// PAGE 5 - QUIZ
+// -----------------------------
 
-// ====================================
-// PAGE 2 BUTTON GAME
-// ====================================
-
-function makeYesButtonRun(buttonId,rowId,noButtonId){
-
-    const yesBtn=document.getElementById(buttonId);
-
-    const row=document.getElementById(rowId);
-
-    const noBtn=document.getElementById(noButtonId);
-
-    let scale=1;
-
-    if(!yesBtn||!row||!noBtn) return;
-
-    function move(){
-
-        scale+=0.12;
-
-        noBtn.style.transform=
-        `scale(${scale})`;
-
-        const rowRect=row.getBoundingClientRect();
-
-        const btnRect=yesBtn.getBoundingClientRect();
-
-        const maxX=Math.max(
-            rowRect.width-btnRect.width,
-            20
-        );
-
-        yesBtn.style.position="absolute";
-
-        yesBtn.style.left=
-        Math.random()*maxX+"px";
-
-        yesBtn.style.top=
-        Math.random()*90+"px";
-
-    }
-
-    yesBtn.addEventListener("mouseenter",move);
-
-    yesBtn.addEventListener("click",move);
-
-}
-// ====================================
-// PAGE 4 BUTTON GAME
-// ====================================
-
-function makeNoButtonRun(buttonId,rowId,yesButtonId){
-
-    const noBtn=document.getElementById(buttonId);
-
-    const row=document.getElementById(rowId);
-
-    const yesBtn=document.getElementById(yesButtonId);
-
-    let scale=1;
-
-    if(!noBtn||!row||!yesBtn) return;
-
-    function move(){
-
-        scale+=0.12;
-
-        yesBtn.style.transform=
-        `scale(${scale})`;
-
-        const rowRect=row.getBoundingClientRect();
-
-        const btnRect=noBtn.getBoundingClientRect();
-
-        const maxX=Math.max(
-            rowRect.width-btnRect.width,
-            20
-        );
-
-        noBtn.style.position="absolute";
-
-        noBtn.style.left=
-        Math.random()*maxX+"px";
-
-        noBtn.style.top=
-        Math.random()*90+"px";
-
-    }
-
-    noBtn.addEventListener("mouseenter",move);
-
-    noBtn.addEventListener("click",move);
-
-}
-
-
-
-// ====================================
-// DOM LOADED
-// ====================================
-
-document.addEventListener("DOMContentLoaded",()=>{
-
-    createHearts();
-
-    createSparkles();
-
-    makeYesButtonRun(
-        "page2Yes",
-        "page2Buttons",
-        "page2No"
-    );
-
-    makeNoButtonRun(
-        "page4No",
-        "page4Buttons",
-        "page4Yes"
-    );
-
-});
-
-
-
-// ====================================
-// SMALL CLICK ANIMATION
-// ====================================
-
-document.addEventListener("click",(e)=>{
-
-    if(!e.target.classList.contains("btn")) return;
-
-    e.target.animate(
-
-        [
-
-            {
-                transform:"scale(1)"
-            },
-
-            {
-                transform:"scale(.94)"
-            },
-
-            {
-                transform:"scale(1)"
-            }
-
+const quizQuestions = [
+    {
+        question: "Hum dono mein zyada samajhdaar kaun hai? 🤔",
+        options: [
+            "Prachi 😌",
+            "Main 😎",
+            "Obviously Prachi 😂"
         ],
+        reactions: [
+            "Correct... ye maanna padega 😂",
+            "Confidence toh dekho bhai ka 💀",
+            "Bilkul accurate answer 😂💗"
+        ]
+    },
 
-        {
+    {
+        question: "Bhai ka main kaam kya hota hai? 😂",
+        options: [
+            "Pareshan karna",
+            "Help karna",
+            "Dono 😭"
+        ],
+        reactions: [
+            "Part-time profession 😂",
+            "Kabhi kabhi ye bhi kar leta hoon 😌",
+            "PERFECT ANSWER! 😂"
+        ]
+    },
 
-            duration:180
+    {
+        question: "Birthday ki party ka kya scene hai madam? 👀🎉",
+        options: [
+            "Khud party dungi 😌🍕",
+            "Bhai ko 10 baar zid karni padegi 😂",
+            "Party + Shopping dono 😎🛍️"
+        ],
+        reactions: [
+            "YE HUI NA BAAT! 😂🎉 Bhai ne screenshot le liya hai 📸",
+            "Mujhe pata hi tha... bina zid ke kuch nahi milne wala 😭😂",
+            "OHHH! Party bhi aur shopping bhi?! 😭🔥 Ab ye answer badal nahi sakti 😂"
+        ]
+    },
 
+    {
+        question: "Aur birthday gift ka kya karna hai? 🎁😂",
+        options: [
+            "Bhai mere liye gift layega 😌",
+            "Pehle party, phir gift ki baat 😂",
+            "Gift rehne de, bas achha bhai ban 😭"
+        ],
+        reactions: [
+            "Achha ji 😭 Matlab website ke baad bhi kharcha baaki hai 😂",
+            "Businesswoman Prachi 📈😂 Ek ek deal alag se hogi!",
+            "Ye toh unexpectedly wholesome ho gaya 🥹💗"
+        ]
+    }
+];
+
+let quizIndex = 0;
+let quizAnswered = false;
+
+function loadQuizQuestion() {
+    quizAnswered = false;
+
+    const question =
+        document.getElementById("quizQuestion");
+
+    const options =
+        document.getElementById("quizOptions");
+
+    const result =
+        document.getElementById("quizResult");
+
+    const nextBtn =
+        document.getElementById("quizNextBtn");
+
+    const finishBtn =
+        document.getElementById("quizFinishBtn");
+
+    question.textContent =
+        quizQuestions[quizIndex].question;
+
+    options.innerHTML = "";
+    result.textContent = "";
+
+    nextBtn.classList.add("hidden");
+    finishBtn.classList.add("hidden");
+
+    quizQuestions[quizIndex].options.forEach(
+        (option, optionIndex) => {
+
+            const button =
+                document.createElement("button");
+
+            button.textContent = option;
+
+            button.addEventListener("click", () => {
+                answerQuiz(optionIndex);
+            });
+
+            options.appendChild(button);
         }
-
     );
+}
 
-});
+function answerQuiz(optionIndex) {
+    if (quizAnswered) {
+        return;
+    }
 
+    quizAnswered = true;
 
+    const result =
+        document.getElementById("quizResult");
 
-// ====================================
-// FLOATING EFFECT ON CARDS
-// ====================================
+    result.textContent =
+        quizQuestions[quizIndex].reactions[optionIndex];
 
-document.querySelectorAll(".card").forEach(card=>{
+    const optionButtons =
+        document.querySelectorAll("#quizOptions button");
 
-    card.addEventListener("mousemove",(e)=>{
-
-        const rect=card.getBoundingClientRect();
-
-        const x=(e.clientX-rect.left)/rect.width-.5;
-
-        const y=(e.clientY-rect.top)/rect.height-.5;
-
-        card.style.transform=
-
-        `rotateY(${x*6}deg)
-         rotateX(${y*-6}deg)
-         translateY(-4px)`;
-
+    optionButtons.forEach((button) => {
+        button.disabled = true;
+        button.style.opacity = "0.65";
     });
 
-    card.addEventListener("mouseleave",()=>{
+    if (quizIndex < quizQuestions.length - 1) {
+        document
+            .getElementById("quizNextBtn")
+            .classList.remove("hidden");
+    } else {
+        document
+            .getElementById("quizFinishBtn")
+            .classList.remove("hidden");
 
-        card.style.transform="";
+        createConfetti(50);
+    }
+}
 
-    });
+function nextQuizQuestion() {
+    if (quizIndex < quizQuestions.length - 1) {
+        quizIndex++;
+        loadQuizQuestion();
+    }
+}
 
+
+// -----------------------------
+// PAGE 6 - COMPLIMENT MACHINE
+// -----------------------------
+
+const compliments = [
+    "Certified Samajhdaar Behen 🧠✨",
+    "Family ki problem solver 😌",
+    "Kabhi strict, par dil ki achhi 😂💗",
+    "Bhai ko line par rakhne wali madam 👀",
+    "10/10 Sister Rating ⭐",
+    "Officially Awesome Behen 👑"
+];
+
+let complimentClicks = 0;
+
+function newCompliment() {
+    const box =
+        document.getElementById("complimentBox");
+
+    const counter =
+        document.getElementById("complimentCount");
+
+    const punishmentBtn =
+        document.getElementById("punishmentBtn");
+
+    const text =
+        compliments[
+            complimentClicks % compliments.length
+        ];
+
+    box.textContent = text;
+
+    complimentClicks++;
+
+    if (complimentClicks < 4) {
+        counter.textContent =
+            `${complimentClicks}/4 compliments unlocked`;
+    } else {
+        counter.textContent =
+            "Achievement unlocked! 🏆";
+
+        punishmentBtn.classList.remove("hidden");
+
+        createConfetti(35);
+    }
+}
+
+
+// -----------------------------
+// PAGE 7 - PUNISHMENTS
+// -----------------------------
+
+function openPunishment(type) {
+    showPage(type);
+}
+
+
+// -----------------------------
+// FINAL PAGE
+// -----------------------------
+
+function finalSurprise() {
+    showPage("page8");
+
+    setTimeout(() => {
+        createConfetti(150);
+    }, 300);
+}
+
+function celebrateAgain() {
+    createConfetti(180);
+}
+
+
+// -----------------------------
+// CONFETTI
+// -----------------------------
+
+function createConfetti(amount) {
+    const container =
+        document.getElementById("confetti");
+
+    const colors = [
+        "#ff5c9f",
+        "#ffd166",
+        "#9b5de5",
+        "#00bbf9",
+        "#ff85b3",
+        "#7bdff2"
+    ];
+
+    for (let i = 0; i < amount; i++) {
+
+        const piece =
+            document.createElement("span");
+
+        piece.className = "confetti-piece";
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+        piece.style.backgroundColor =
+            colors[
+                Math.floor(Math.random() * colors.length)
+            ];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.animationDelay =
+            (Math.random() * 0.8) + "s";
+
+        piece.style.transform =
+            `rotate(${Math.random() * 360}deg)`;
+
+        container.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 6000);
+    }
+}
+
+
+// -----------------------------
+// FLOATING BACKGROUND
+// -----------------------------
+
+const floatingSymbols = [
+    "💗",
+    "✨",
+    "🎀",
+    "⭐",
+    "💖",
+    "🎈"
+];
+
+function createFloatingSymbol() {
+    const container =
+        document.getElementById("floatingBg");
+
+    const item =
+        document.createElement("span");
+
+    item.className = "float-item";
+
+    item.textContent =
+        floatingSymbols[
+            Math.floor(
+                Math.random() * floatingSymbols.length
+            )
+        ];
+
+    item.style.left =
+        Math.random() * 95 + "%";
+
+    item.style.fontSize =
+        (18 + Math.random() * 18) + "px";
+
+    item.style.animationDuration =
+        (7 + Math.random() * 6) + "s";
+
+    container.appendChild(item);
+
+    setTimeout(() => {
+        item.remove();
+    }, 14000);
+}
+
+setInterval(createFloatingSymbol, 800);
+
+
+// -----------------------------
+// INITIAL LOAD
+// -----------------------------
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadQuizQuestion();
+
+    for (let i = 0; i < 8; i++) {
+        setTimeout(createFloatingSymbol, i * 250);
+    }
 });

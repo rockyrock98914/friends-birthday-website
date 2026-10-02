@@ -1,555 +1,427 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>For Radhika 💖</title>
-
+    <title>For Prachi 🎀</title>
     <link rel="stylesheet" href="style.css">
-
-    <!-- Premium Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
 
-    <!-- Floating Decorations -->
-    <div class="hearts"></div>
-    <div class="sparkles"></div>
+<div id="floatingBg" class="floating-bg"></div>
+<div id="confetti"></div>
 
-    <main class="app">
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+    <div class="card">
+        <div class="big-emoji">🎁</div>
 
-        <!-- ================= PAGE 1 ================= -->
+        <p class="mini-title">Ek chhoti si cheez...</p>
 
-        <section class="page active" id="page1">
+        <h1>Hey Prachi! 🎀</h1>
 
-            <div class="card">
+        <p>
+            Tere bhai ne tere liye ye website banayi hai! 😌💗
+        </p>
 
-                <div class="sticker cat-left">🐱</div>
-                <div class="sticker bow">🎀</div>
+        <p>
+            Thodi mehnat lagi hai... toh poori dekhna 😂
+        </p>
 
-                <h1>
-                    Special Wish
-                    <span>For Radhika 💗</span>
-                </h1>
+        <button onclick="showPage('page2')">
+            Chalo Dekhte Hain 👀
+        </button>
+    </div>
+</section>
 
-                <p class="msg">
-                    Aap bohot special ho. ❤️
-                    Ye website maine sirf aapke liye banayi hai...
-                    Bas itna hope karta hu ki aap ise end tak dekhogi. 🌸
-                </p>
 
-                <div class="cute-frame">
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+    <div class="card">
 
-                    <div class="corner tl">🎀</div>
-                    <div class="corner tr">✨</div>
+        <div class="big-emoji">🤔</div>
 
-                    <img src="assets/P1.png" class="cute-image">
+        <p class="mini-title">Aage jaane se pehle...</p>
 
-                    <div class="corner bl">🐾</div>
-                    <div class="corner br">💖</div>
+        <h1>Ek Chhota Sa Question 😏</h1>
 
-                </div>
+        <h2>Kya main achha bhai hoon? 👀</h2>
 
-                <button class="btn primary"
-                    onclick="goToPage(2)">
-                    Next ➜
-                </button>
+        <div class="yes-no-area">
+            <button id="yesBtn" onclick="acceptYes()">
+                YES 😌💗
+            </button>
 
+            <button id="noBtn" class="no-btn" onclick="tryNo()">
+                NO 😒
+            </button>
+        </div>
+
+        <p class="evil-hint">
+            (NO par click karke dekh :&gt;)
+        </p>
+
+        <p id="noReaction"></p>
+    </div>
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+    <div class="card message-card">
+
+        <div class="big-emoji">💌</div>
+
+        <p class="mini-title">Okay... ab thoda serious 😌</p>
+
+        <h1>Meri Samajhdaar Behen 💗</h1>
+
+        <p>
+            Beheno mein sabse samajhdaar behen tu hi hai...
+            aur haan, ye main khud bol raha hoon, toh screenshot le lena 😂
+        </p>
+
+        <p>
+            Mazak apni jagah, par main dil se chahta hoon ki tu hamesha
+            khush rahe, jo chahe woh achieve kare aur tere face ki smile
+            kabhi kam na ho. ✨
+        </p>
+
+        <p>
+            Meri life mein meri behen banke hone ke liye thank you.
+            Tujhse ladta bhi hoon, pareshan bhi karta hoon...
+            par tu important bahut hai. ❤️
+        </p>
+
+        <h2>Happy Birthday Prachi! 🎂</h2>
+
+        <button onclick="showPage('page4')">
+            Ab Memories Dekh 📸
+        </button>
+    </div>
+</section>
+
+
+<!-- PAGE 4 -->
+<section class="page" id="page4">
+    <div class="wide-card">
+
+        <p class="mini-title">Photo time 📸</p>
+
+        <h1>Madam Prachi's Gallery ✨</h1>
+
+        <p>Thodi memories bhi honi chahiye na 😌</p>
+
+        <div class="photo-grid">
+
+            <div class="photo-card">
+                <img src="images/prachi1.jpg" alt="Prachi memory 1">
+                <span>✨ Memory #1</span>
             </div>
 
-        </section>
-
-
-
-        <!-- ================= PAGE 2 ================= -->
-
-        <section class="page" id="page2">
-
-            <div class="card">
-
-                <div class="sticker cat-right">
-                    🐈
-                </div>
-
-                <h2>
-                    Be Honest...
-                    🌷
-                </h2>
-
-                <p class="question-line">
-                    Kya main aapko call karke pareshaan karta tha?
-                    ☎️💗
-                </p>
-
-                <div
-                    class="btn-row"
-                    id="page2Buttons">
-
-                    <button
-                        class="btn yes"
-                        id="page2Yes"
-                        type="button">
-
-                        YES 💕
-
-                    </button>
-
-                    <button
-                        class="btn no"
-                        id="page2No"
-                        type="button"
-                        onclick="goToPage(3,'no')">
-
-                        NO 🌸
-
-                    </button>
-
-                </div>
-
+            <div class="photo-card">
+                <img src="images/prachi2.jpg" alt="Prachi memory 2">
+                <span>💗 Memory #2</span>
             </div>
 
-        </section>
-                <!-- ================= PAGE 3 ================= -->
-
-        <section class="page" id="page3">
-
-            <div class="card">
-
-                <div class="sticker">
-                    🐾
-                </div>
-
-                <h2>
-                    Thank You For Answering 💗
-                </h2>
-
-                <div class="cute-frame">
-
-                    <div class="corner tl">🎀</div>
-                    <div class="corner tr">✨</div>
-
-                    <img src="assets/P2.png" class="cute-image">
-
-                    <div class="corner bl">🐱</div>
-                    <div class="corner br">💖</div>
-
-                </div>
-
-                <p
-                    class="msg"
-                    id="page3Text">
-                </p>
-
-                <button
-                    class="btn primary"
-                    onclick="goToPage(4)">
-                    Next ➜
-                </button>
-
+            <div class="photo-card">
+                <img src="images/prachi3.jpg" alt="Prachi memory 3">
+                <span>🎀 Memory #3</span>
             </div>
 
-        </section>
+        </div>
+
+        <button onclick="showPage('page5')">
+            Next Challenge 😏
+        </button>
+
+    </div>
+</section>
 
 
+<!-- PAGE 5 -->
+<section class="page" id="page5">
+    <div class="card">
 
-        <!-- ================= PAGE 4 ================= -->
+        <div class="big-emoji">🧠</div>
 
-        <section
-            class="page"
-            id="page4">
+        <p class="mini-title">Important investigation...</p>
 
-            <div class="card">
+        <h1>Sibling Quiz 😂</h1>
 
-                <div class="sticker">
-                    🌸
-                </div>
+        <div id="quizBox">
 
-                <h2>
-                    One More Thing...
-                    💕
-                </h2>
+            <h2 id="quizQuestion"></h2>
 
-                <p class="question-line">
-                    Am I a good boy?
-                    🥺🌷
-                </p>
+            <div id="quizOptions" class="quiz-options"></div>
 
-                <div
-                    class="btn-row"
-                    id="page4Buttons">
+            <p id="quizResult"></p>
 
-                    <button
-                        class="btn yes"
-                        id="page4Yes"
-                        type="button"
-                        onclick="goToPage(5,'yes')">
+        </div>
 
-                        YES 💖
+        <button id="quizNextBtn" class="hidden" onclick="nextQuizQuestion()">
+            Next Question →
+        </button>
 
-                    </button>
+        <button id="quizFinishBtn" class="hidden" onclick="showPage('page6')">
+            Result Dekho ✨
+        </button>
 
-                    <button
-                        class="btn no"
-                        id="page4No"
-                        type="button">
+    </div>
+</section>
 
-                        NO 🙈
 
-                    </button>
+<!-- PAGE 6 -->
+<section class="page" id="page6">
+    <div class="card">
 
-                </div>
+        <div class="big-emoji">🏆</div>
 
+        <h1>Official Certificate</h1>
+
+        <div class="certificate">
+
+            <p>This certificate officially confirms that</p>
+
+            <h2>PRACHI 👑</h2>
+
+            <p>
+                is the certified
+                <strong>Samajhdaar Behen™</strong>
+                of this family.
+            </p>
+
+            <div class="rating">
+                ⭐⭐⭐⭐⭐
             </div>
 
-        </section>
+            <small>
+                Approved by: Tera Bhai 😎
+            </small>
 
+        </div>
 
+        <p class="tap-text">
+            Neeche wale box ko tap kar 👇
+        </p>
 
-        <!-- ================= PAGE 5 ================= -->
+        <div id="complimentBox" class="compliment-box"
+             onclick="newCompliment()">
+            Tap Me 🎀
+        </div>
 
-        <section
-            class="page"
-            id="page5">
+        <p id="complimentCount"></p>
 
-            <div class="card">
+        <button id="punishmentBtn"
+                class="hidden"
+                onclick="showPage('page7')">
+            Ab Ek Zaroori Baat... 👀
+        </button>
 
-                <div class="sticker">
-                    🐱
-                </div>
+    </div>
+</section>
 
-                <h2>
-                    Your Answer Means A Lot 💗
-                </h2>
 
-                <div class="cute-frame">
+<!-- PAGE 7 - PUNISHMENT MENU -->
+<section class="page" id="page7">
+    <div class="card">
 
-                    <div class="corner tl">🎀</div>
-                    <div class="corner tr">✨</div>
+        <div class="big-emoji">😬</div>
 
-                    <img src="assets/P3.jpg" class="cute-image">
+        <p class="mini-title">Page 7 • Very serious matter 😂</p>
 
-                    <div class="corner bl">🐾</div>
-                    <div class="corner br">💖</div>
+        <h1>Future Punishment Department</h1>
 
-                </div>
+        <p>
+            Agar maine phir se koi galti ki...
+            toh madam mujhe kis tarah punish karegi? 😭
+        </p>
 
-                <p
-                    class="msg"
-                    id="page5Text">
-                </p>
+        <div class="punishment-grid">
 
-                <button
-                    class="btn primary"
-                    onclick="goToPage(6)">
+            <button onclick="openPunishment('slap')">
+                👋 Chata (Slap)
+            </button>
 
-                    Next ➜
+            <button onclick="openPunishment('kick')">
+                🦵 Laat (Kick)
+            </button>
 
-                </button>
+            <button onclick="openPunishment('lecture')">
+                📢 Lecture
+            </button>
 
-            </div>
+            <button class="danger-btn"
+                    onclick="openPunishment('all')">
+                💀 All In One
+            </button>
 
-        </section>
-                <!-- ================= PAGE 6 ================= -->
+        </div>
 
-        <section class="page" id="page6">
+    </div>
+</section>
 
-            <div class="card">
 
-                <div class="sticker cat-left">
-                    🐱
-                </div>
+<!-- PAGE 7.1 -->
+<section class="page punishment-page" id="slap">
+    <div class="card">
 
-                <h2>
-                    Sometimes I Feel...
-                    🤍
-                </h2>
+        <div class="punish-emoji">👋😵</div>
 
-                <p class="question-line">
-                    Kya aap mujhe meri galtiyon ke liye maaf karna chahti ho?
-                </p>
+        <p class="mini-title">Punishment 7.1</p>
 
-                <p class="promise-text">
-                    🤍 Promise... is baar <b>YES</b> aur <b>NO</b> dono buttons work karenge.
-                    Dil jo kahe wahi choose karna.
-                </p>
+        <h1>CHATA?! 😭</h1>
 
-                <div class="btn-row">
+        <p>
+            Arey sorry madam ji 😂🙏
+        </p>
 
-                    <button
-                        class="btn yes"
-                        type="button"
-                        onclick="goToPage(7,'yes')">
+        <p>
+            Agli baar aisi galti nahi hogi.
+            Is baar maaf kar de apne seedhe-saadhe bhai ko 😇
+        </p>
 
-                        YES 💖
+        <button onclick="showPage('page7')">
+            ← Back to Punishments
+        </button>
 
-                    </button>
+    </div>
+</section>
 
-                    <button
-                        class="btn no"
-                        type="button"
-                        onclick="goToPage(7,'no')">
 
-                        NO 🌸
+<!-- PAGE 7.2 -->
+<section class="page punishment-page" id="kick">
+    <div class="card">
 
-                    </button>
+        <div class="punish-emoji">🦵💨</div>
 
-                </div>
+        <p class="mini-title">Punishment 7.2</p>
 
-            </div>
+        <h1>LAAT?! 💀</h1>
 
-        </section>
+        <p>
+            Achha achha... galti meri hui toh daant kha lunga 😭
+        </p>
 
+        <p>
+            Lekin laat thodi zyada premium punishment nahi ho gayi? 😂
+            Promise, agli baar pehle hi sudhar jaunga.
+        </p>
 
+        <button onclick="showPage('page7')">
+            ← Back to Punishments
+        </button>
 
-        <!-- ================= PAGE 7 ================= -->
+    </div>
+</section>
 
-        <section class="page" id="page7">
 
-            <div class="card">
+<!-- PAGE 7.3 -->
+<section class="page punishment-page" id="lecture">
+    <div class="card">
 
-                <div class="sticker">
-                    ✨
-                </div>
+        <div class="punish-emoji">📢😵‍💫</div>
 
-                <h2 id="page7Title"></h2>
+        <p class="mini-title">Punishment 7.3</p>
 
-                <div class="cute-frame">
+        <h1>Lecture?! 😭</h1>
 
-                    <div class="corner tl">🎀</div>
-                    <div class="corner tr">💖</div>
+        <p>
+            Ye toh chate se bhi khatarnak nikla 😂
+        </p>
 
-                    <img src="assets/P4.webp" class="cute-image">
+        <p>
+            “Maine tujhe kitni baar bola hai...” se lecture start hoga
+            aur mera game over. 😭
+        </p>
 
-                    <div class="corner bl">🐱</div>
-                    <div class="corner br">🐾</div>
+        <p>
+            Sorry didi, agli baar complaint ka chance nahi dunga. 🤝
+        </p>
 
-                </div>
+        <button onclick="showPage('page7')">
+            ← Back to Punishments
+        </button>
 
-                <p
-                    class="msg"
-                    id="page7Text">
-                </p>
+    </div>
+</section>
 
-                <button
-                    class="btn primary"
-                    onclick="goToPage(8)">
 
-                    Next ➜
+<!-- PAGE 7.4 -->
+<section class="page punishment-page" id="all">
+    <div class="card danger-card">
 
-                </button>
+        <div class="punish-emoji shake">💀</div>
 
-            </div>
+        <p class="mini-title">Punishment 7.4 • FINAL BOSS</p>
 
-        </section>
+        <h1>ALL IN ONE?! 😭</h1>
 
+        <p class="big-text">
+            Arey bhai ki jaan legi kyaaa?! 😂
+        </p>
 
+        <p>
+            Chata + Laat + Lecture?! Bas kar meri behen 💀
+        </p>
 
-        <!-- ================= PAGE 8 ================= -->
+        <p>
+            Theek hai, message samajh gaya:
+            <strong>GALTI NAHI KARNI.</strong> 🫡
+        </p>
 
-        <section class="page" id="page8">
+        <button onclick="finalSurprise()">
+            Bach Gaya... Next 😂 →
+        </button>
 
-            <div class="card">
+    </div>
+</section>
 
-                <div class="sticker">
-                    🎀
-                </div>
 
-                <h2>
-                    Choose My Punishment 🥹
-                </h2>
+<!-- PAGE 8 -->
+<section class="page" id="page8">
+    <div class="card final-card">
 
-                <p class="question-line">
-                    Ab punishment choose karo, Radhika.
-                </p>
+        <div class="big-emoji final-cake">🎂</div>
 
-                <div class="options-row">
+        <p class="mini-title">One last thing...</p>
 
-                    <button
-                        class="btn option"
-                        onclick="goToPage('page8_1')">
+        <h1>Happy Birthday Prachi! 💗</h1>
 
-                        👋 Chanta
+        <p>
+            Bhagwan kare tera aane wala saal happiness, success,
+            mast memories aur bahut saari smiles se bhara ho. ✨
+        </p>
 
-                    </button>
+        <p>
+            Jo dreams tu dekhe, unhe poora karne ki himmat aur
+            opportunities dono tujhe milein.
+        </p>
 
-                    <button
-                        class="btn option"
-                        onclick="goToPage('page8_2')">
+        <p>
+            Aur chahe hum kitna bhi ladein ya ek dusre ko irritate karein,
+            tera bhai hamesha tere saath hai. 🤝❤️
+        </p>
 
-                        😖 Daant
+        <h2>Stay happy, meri behen! 🎀</h2>
 
-                    </button>
+        <div class="signature">
+            — Tera Bhai 😎
+        </div>
 
-                    <button
-                        class="btn option special"
-                        onclick="goToPage('page8_3')">
+        <button onclick="celebrateAgain()">
+            🎉 Birthday Confetti!
+        </button>
 
-                        💖 All In One
+        <p class="ending">
+            ✨ THE END... ab cake khila 😂 🎂
+        </p>
 
-                    </button>
+    </div>
+</section>
 
-                </div>
 
-                <button
-                    class="btn back"
-                    onclick="goToPage(7)">
-
-                    ← Back
-
-                </button>
-
-            </div>
-
-        </section>
-                <!-- ================= PAGE 8_1 ================= -->
-
-        <section class="page" id="page8_1">
-
-            <div class="card">
-
-                <div class="sticker">👋</div>
-
-                <h2>Chanta Answer 💗</h2>
-
-                <img src="assets/P5.jpg" class="cute-image">
-
-                <p class="msg">
-                    Agar aap chanta bhi dogi,
-                    tab bhi main aapki feelings ko respect karunga.
-                    Aapka pyaar aur aapki daant dono mere liye important hai.
-                </p>
-
-                <button class="btn primary"
-                    onclick="goToPage(8)">
-                    Back
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ================= PAGE 8_2 ================= -->
-
-        <section class="page" id="page8_2">
-
-            <div class="card">
-
-                <div class="sticker">🌸</div>
-
-                <h2>Daant Answer 💖</h2>
-
-                <img src="assets/P6.jpg" class="cute-image">
-
-                <p class="msg">
-                    Agar aap daant dogi,
-                    main samajh jaunga ki aap mujhe sudharna chahti ho.
-                    Main aapki har baat ko dil se maanunga.
-                </p>
-
-                <button class="btn primary"
-                    onclick="goToPage(8)">
-                    Back
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ================= PAGE 8_3 ================= -->
-
-        <section class="page" id="page8_3">
-
-            <div class="card">
-
-                <div class="sticker">🎀</div>
-
-                <h2>All In One 💕</h2>
-
-                <img src="assets/P7.jpg" class="cute-image">
-
-                <p class="msg">
-                    Aap chahe chanta do,
-                    daant do,
-                    ya aur kuch bhi bolo...
-                    Main sab respect ke saath accept karunga.
-                    Aap mere liye hamesha special rahogi. 🤍
-                </p>
-
-                <button class="btn primary"
-                    onclick="goToPage(9)">
-                    Next ➜
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ================= PAGE 9 ================= -->
-
-        <section class="page" id="page9">
-
-            <div class="card">
-
-                <div class="sticker">🐱</div>
-
-                <h2>Our Memories 🌸</h2>
-
-                <img src="assets/P8.jpg" class="cute-image">
-
-                <p class="msg">
-                    Aapko call karna,
-                    masti karna,
-                    Maggie khana,
-                    aur saare cute moments...
-                    Ye sab memories mere liye hamesha special rahengi. 💗
-                </p>
-
-                <button class="btn primary"
-                    onclick="goToPage(10)">
-                    Next ➜
-                </button>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- ================= PAGE 10 ================= -->
-
-        <section class="page" id="page10">
-
-            <div class="card">
-
-                <div class="sticker">💖</div>
-
-                <h2>Thank You 🌷</h2>
-
-                <p class="msg">
-                    Not from heart... Bye. 🤍<br><br>
-
-                    Bas website yahin end hoti hai,
-                    lekin aapki memories aur smile
-                    hamesha mere liye special rahengi. 🌸
-                </p>
-
-            </div>
-
-        </section>
-
-    </main>
-
-    <script src="script.js"></script>
-
+<script src="script.js"></script>
 </body>
-
 </html>
