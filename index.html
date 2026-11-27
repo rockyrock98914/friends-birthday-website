@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d0b18">
+
+    <title>Happy Birthday Tanvi 👑🐶</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --background: #0d0b18;
+            --purple: #a855f7;
+            --light-purple: #c084fc;
+            --pale-purple: #e9d5ff;
+            --text: #f3e8ff;
+        }
+
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
+            padding: 16px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow-x: hidden;
+
+            color: var(--text);
+            background: var(--background);
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .glow,
+        .glow-two {
+            position: fixed;
+            z-index: 0;
+
+            width: 300px;
+            height: 300px;
+
+            border-radius: 50%;
+            filter: blur(14px);
+            pointer-events: none;
+        }
+
+        .glow {
+            top: -80px;
+            left: -90px;
+
+            background: radial-gradient(
+                circle,
+                rgba(168, 85, 247, 0.3),
+                transparent 70%
+            );
+        }
+
+        .glow-two {
+            right: -80px;
+            bottom: -70px;
+
+            background: radial-gradient(
+                circle,
+                rgba(147, 51, 234, 0.25),
+                transparent 70%
+            );
+        }
+
+        #particles {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            bottom: -45px;
+
+            font-size: 1.3rem;
+            opacity: 0;
+
+            pointer-events: none;
+            animation: floatUp 9s linear infinite;
+        }
+
+        .container {
+            position: relative;
+            z-index: 5;
+
+            width: 100%;
+            max-width: 440px;
+            padding: 26px 20px 24px;
+
+            text-align: center;
+
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(168, 85, 247, 0.32);
+            border-radius: 28px;
+
+            box-shadow:
+                0 25px 50px rgba(0, 0, 0, 0.55),
+                0 0 30px rgba(168, 85, 247, 0.18);
+
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .page {
+            display: none;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .cat {
+            margin-bottom: 10px;
+
+            font-size: 82px;
+            line-height: 1.1;
+
+            filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55));
+            animation: bounce 2.8s ease-in-out infinite;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+
+            color: #f3e8ff;
+            font-family: "Pacifico", cursive;
+            font-size: 1.9rem;
+            line-height: 1.35;
+
+            text-shadow: 0 0 16px rgba(168, 85, 247, 0.55);
+        }
+
+        h1.small-heading {
+            font-size: 1.65rem;
+        }
+
+        .subtitle {
+            margin-bottom: 16px;
+
+            color: var(--light-purple);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        .page-label {
+            margin-bottom: 12px;
+
+            color: #c084fc;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .msg {
+            margin-bottom: 18px;
+            padding: 16px 14px;
+
+            color: #e9d5ff;
+            background: rgba(15, 12, 32, 0.65);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            border-radius: 18px;
+
+            text-align: left;
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        .msg p + p {
+            margin-top: 13px;
+        }
+
+        .friend-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+
+            margin: 16px 0 18px;
+        }
+
+        .friend-tag {
+            padding: 8px 11px;
+
+            color: #ead5ff;
+            background: rgba(168, 85, 247, 0.12);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            border-radius: 20px;
+
+            font-size: 0.74rem;
+            font-weight: 600;
+        }
+
+        .button-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+
+            margin-top: 16px;
+        }
+
+        .next-btn,
+        .back-btn {
+            min-height: 46px;
+            padding: 12px 22px;
+
+            border-radius: 16px;
+
+            color: #fff;
+            font-size: 0.93rem;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .next-btn {
+            border: 0;
+            background: linear-gradient(135deg, #a855f7, #7e22ce);
+            box-shadow: 0 6px 18px rgba(126, 34, 206, 0.4);
+        }
+
+        .back-btn {
+            border: 2px solid rgba(168, 85, 247, 0.45);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .next-btn:hover,
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .next-btn:active,
+        .back-btn:active {
+            transform: scale(0.97);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Quiz */
+        .quiz-card {
+            margin-top: 12px;
+            padding: 16px 13px;
+
+            background: rgba(15, 12, 32, 0.65);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            border-radius: 18px;
+        }
+
+        .quiz-count {
+            margin-bottom: 9px;
+
+            color: #c084fc;
+            font-size: 0.76rem;
+            font-weight: 600;
+        }
+
+        .quiz-question {
+            margin-bottom: 14px;
+
+            color: #fdf4ff;
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 9px;
+        }
+
+        .quiz-option {
+            width: 100%;
+            padding: 11px 12px;
+
+            color: #f3e8ff;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(168, 85, 247, 0.36);
+            border-radius: 13px;
+
+            text-align: left;
+            font-size: 0.84rem;
+            font-weight: 500;
+
+            cursor: pointer;
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .quiz-option:hover:not(:disabled) {
+            background: rgba(168, 85, 247, 0.22);
+            transform: translateY(-1px);
+        }
+
+        .quiz-option.selected {
+            background: rgba(168, 85, 247, 0.28);
+            border-color: #c084fc;
+        }
+
+        .quiz-option:disabled {
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        .quiz-feedback {
+            min-height: 44px;
+            margin-top: 12px;
+
+            color: #d8b4fe;
+            font-size: 0.86rem;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        /* Sorry page */
+        .sorry-note {
+            margin-bottom: 15px;
+            padding: 15px 13px;
+
+            color: #ead5ff;
+            background: rgba(15, 12, 32, 0.65);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            border-left: 3px solid #a855f7;
+            border-radius: 12px 18px 18px 12px;
+
+            text-align: left;
+            font-size: 0.87rem;
+            line-height: 1.75;
+        }
+
+        .no-blame {
+            margin: 12px 0 5px;
+
+            color: #c084fc;
+            font-size: 0.78rem;
+            font-weight: 600;
+            line-height: 1.55;
+        }
+
+        /* Final page */
+        .final-list {
+            margin-bottom: 16px;
+            padding: 14px;
+
+            color: #e9d5ff;
+            background: rgba(15, 12, 32, 0.65);
+            border: 1px solid rgba(168, 85, 247, 0.28);
+            border-radius: 16px;
+
+            text-align: left;
+            font-size: 0.83rem;
+            line-height: 1.9;
+        }
+
+        .final-list div + div {
+            margin-top: 5px;
+        }
+
+        .final-line {
+            margin-bottom: 10px;
+
+            color: #c084fc;
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1.65;
+        }
+
+        footer {
+            margin-top: 14px;
+            color: #94a3b8;
+            font-size: 0.7rem;
+        }
+
+        /* Final page sparkles; no confetti */
+        .sparkle {
+            position: absolute;
+            z-index: 8;
+
+            width: 6px;
+            height: 6px;
+
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #c084fc;
+
+            pointer-events: none;
+            animation: sparkleFade 1.5s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            15%, 85% {
+                opacity: 0.55;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.94) translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes sparkleFade {
+            0% {
+                opacity: 0;
+                transform: scale(0.4) translateY(0);
+            }
+
+            35% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+                transform: scale(1.4) translateY(42px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 23px 16px 20px;
+                border-radius: 24px;
+            }
+
+            .cat {
+                font-size: 72px;
+            }
+
+            h1 {
+                font-size: 1.72rem;
+            }
+
+            h1.small-heading {
+                font-size: 1.48rem;
+            }
+
+            .msg {
+                padding: 14px 12px;
+                font-size: 0.86rem;
+            }
+
+            .sorry-note {
+                padding: 13px 11px;
+                font-size: 0.82rem;
+            }
+
+            .next-btn,
+            .back-btn {
+                padding: 11px 17px;
+                font-size: 0.86rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="glow"></div>
+    <div class="glow-two"></div>
+    <div id="particles" aria-hidden="true"></div>
+
+    <main class="container">
+
+        <!-- PAGE 1: GREETING -->
+        <section class="page active" id="page1">
+            <div class="cat" aria-hidden="true">👑🐱</div>
+
+            <h1>Happy Birthday</h1>
+            <div class="subtitle">for my krazyy dost ✨🐾</div>
+
+            <div class="msg">
+                <p>
+                    Tanvi, tere liye maine khud ek chhoti si birthday website
+                    banayi hai 😌
+                </p>
+
+                <p>
+                    Tere liye mera first website-wala birthday wish hai,
+                    toh poora dekhna 🐶
+                </p>
+
+                <p>
+                    Ready? Birthday surprise starts now 🎂✨
+                </p>
+            </div>
+
+            <button class="next-btn" type="button" onclick="goTo('page2')">
+                Open the surprise →
+            </button>
+        </section>
+
+
+        <!-- PAGE 2: FRIENDSHIP -->
+        <section class="page" id="page2">
+            <div class="cat" aria-hidden="true">🤝🐶</div>
+
+            <p class="page-label">PAGE 2 • FRIENDSHIP VIBES</p>
+
+            <h1 class="small-heading">Krazyy dost, pure soul</h1>
+            <div class="subtitle">teri apni hi vibe hai 🫶</div>
+
+            <div class="msg">
+                <p>
+                    Humara section alag hai, isliye school mein baat karne
+                    ka chance kabhi-kabhi milna mushkil ho jata hai.
+                </p>
+
+                <p>
+                    Phir bhi tu meri solid dost hai yaar 🤝
+                    Aur tu dog person hai—ye bhi ekdum top-tier vibe hai 🐶
+                </p>
+            </div>
+
+            <div class="friend-tags">
+                <span class="friend-tag">Krazyy energy ✨</span>
+                <span class="friend-tag">Pure soul 🫶</span>
+                <span class="friend-tag">Dog person 🐶</span>
+                <span class="friend-tag">Solid dost 🤝</span>
+            </div>
+
+            <div class="button-row">
+                <button class="back-btn" type="button" onclick="goTo('page1')">
+                    ← Back
+                </button>
+
+                <button class="next-btn" type="button" onclick="goTo('page3')">
+                    Dost quiz? 🎮
+                </button>
+            </div>
+        </section>
+
+
+        <!-- PAGE 3: QUIZ -->
+        <section class="page" id="page3">
+            <div class="cat" aria-hidden="true">🎮🐶</div>
+
+            <p class="page-label">PAGE 3 • JUST FOR FUN</p>
+
+            <h1 class="small-heading">Friendship vibe check 😎</h1>
+            <div class="subtitle">wrong answers ka option hi nahi 😂</div>
+
+            <div class="quiz-card">
+                <p class="quiz-count" id="quizCount">Question 1 / 3</p>
+
+                <h2 class="quiz-question" id="quizQuestion">
+                    Quiz load ho raha hai...
+                </h2>
+
+                <div class="quiz-options" id="quizOptions"></div>
+
+                <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+
+                <button
+                    class="next-btn hidden"
+                    id="quizNextBtn"
+                    type="button">
+                    Next question →
+                </button>
+
+                <button
+                    class="next-btn hidden"
+                    id="quizContinueBtn"
+                    type="button"
+                    onclick="goTo('page4')">
+                    Ek baat bolni thi 🫣
+                </button>
+            </div>
+
+            <button class="back-btn" type="button" onclick="goTo('page2')">
+                ← Back
+            </button>
+        </section>
+
+
+        <!-- PAGE 4: APOLOGY -->
+        <section class="page" id="page4">
+            <div class="cat" aria-hidden="true">😅🐶</div>
+
+            <p class="page-label">PAGE 4 • EK BAAT HONESTLY</p>
+
+            <h1 class="small-heading">Ek chhoti si sorry</h1>
+            <div class="subtitle">dil se bol raha hoon 🤝</div>
+
+            <div class="sorry-note">
+                Tanvi, ek baat honestly bolni thi yaar. Humara section alag
+                hai aur school mein jab bhi tu dikhti hai, aksar tu apne
+                group ke saath hoti hai. Main tujhse baat karne ki try karta
+                hoon, par group ke beech kaise aake conversation start karun
+                ya join karun, ye samajh nahi aata. Isliye abhi kabhi-kabhi
+                baat ho hi nahi paati.
+                <br><br>
+                Isme na teri galti hai, na tere group ki. Bas mujhe sahi
+                moment samajh nahi aata, aur beech mein interrupt bhi nahi
+                karna chahta.
+                <br><br>
+                Agar meri kam baat se tujhe laga ho ki main tujhe ignore kar
+                raha hoon, toh genuinely sorry. Mera aisa bilkul intention
+                nahi hai. Main try karta hoon tujhse baat karne ka—bas
+                kabhi moment nahi ban pata. Tu meri achhi dost hai 🫶
+            </div>
+
+            <div class="no-blame">
+                No blame yaar—bas apni baat clear karni thi ✨
+            </div>
+
+            <div class="button-row">
+                <button class="back-btn" type="button" onclick="goTo('page3')">
+                    ← Back
+                </button>
+
+                <button class="next-btn" type="button" onclick="goTo('page5')">
+                    Final birthday wish 🎂
+                </button>
+            </div>
+        </section>
+
+
+        <!-- PAGE 5: FINAL WISH -->
+        <section class="page" id="page5">
+            <div class="cat" aria-hidden="true">🎂🐶</div>
+
+            <p class="page-label">PAGE 5 • LAST PAGE ✨</p>
+
+            <h1 class="small-heading">Happy Birthday, Tanvi!</h1>
+            <div class="subtitle">have the best day 🎈</div>
+
+            <div class="msg">
+                <p>
+                    Hope tere birthday mein lots of laughs, good vibes,
+                    fun memories aur a lot of happiness ho ✨
+                </p>
+
+                <p>
+                    Tu meri krazyy dost hai, pure soul ke saath.
+                    Teri friendship genuinely appreciated hai 🤝
+                </p>
+
+                <p>
+                    Apna birthday mast enjoy kar, cake kha, aur hope hai
+                    tujhe koi cute doggo bhi dikhe 🐶🎂
+                </p>
+            </div>
+
+            <div class="final-list">
+                <div>🎂 Birthday wish — delivered</div>
+                <div>🫶 Krazyy dost + pure soul — confirmed</div>
+                <div>🐶 Dog person vibes — confirmed</div>
+                <div>🤝 Sorry — honestly bol di</div>
+            </div>
+
+            <p class="final-line">
+                Once again, Happy Birthday! Hope you have a great one 🥳
+            </p>
+
+            <button class="next-btn" type="button" onclick="goTo('page1')">
+                Website phir se dekhni hai? ↺
+            </button>
+
+            <footer>made by your dost, with friendship ✨</footer>
+        </section>
+
+    </main>
+
+
+    <script>
+        // Floating emojis
+        (function createParticles() {
+            const particleBox = document.getElementById("particles");
+            const symbols = ["🐾", "✨", "💜", "🐶", "🐱"];
+
+            for (let i = 0; i < 16; i++) {
+                const particle = document.createElement("span");
+
+                particle.className = "particle";
+                particle.textContent =
+                    symbols[Math.floor(Math.random() * symbols.length)];
+
+                particle.style.left = `${Math.random() * 100}vw`;
+                particle.style.animationDuration =
+                    `${6 + Math.random() * 5}s`;
+                particle.style.animationDelay =
+                    `${Math.random() * 5}s`;
+
+                particleBox.appendChild(particle);
+            }
+        })();
+
+
+        // Page navigation
+        function goTo(pageId) {
+            const targetPage = document.getElementById(pageId);
+
+            if (!targetPage) {
+                return;
+            }
+
+            document.querySelectorAll(".page").forEach((page) => {
+                page.classList.remove("active");
+            });
+
+            targetPage.classList.add("active");
+
+            if (pageId === "page5") {
+                startSparkles();
+            } else {
+                stopSparkles();
+            }
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        }
+
+
+        // Friendship quiz
+        const quizData = [
+            {
+                question: "Tanvi ki friendship vibe kya hai? 🤔",
+                options: [
+                    "Krazyy dost mode 🤪",
+                    "Pure soul mode 🫶",
+                    "Dono ka combo 😎"
+                ],
+                replies: [
+                    "Bilkul sahi—krazyy energy always 😂",
+                    "Pure soul toh confirmed hai 🫶",
+                    "Perfect answer—full marks 😎"
+                ]
+            },
+            {
+                question: "Cute doggo dikhe toh best move kya? 🐶",
+                options: [
+                    "Door se hi cute bolna 🐾",
+                    "Photo lena, if possible 📸",
+                    "Doggo ko dekh ke smile karna 😊"
+                ],
+                replies: [
+                    "Doggo appreciation—approved 🐶",
+                    "Cute doggo photo toh banti hai 📸",
+                    "Simple and wholesome answer 😊"
+                ]
+            },
+            {
+                question: "Birthday ke din best plan kya hai? 🎂",
+                options: [
+                    "Cake first 🍰",
+                    "Music and chill 🎶",
+                    "All of these 🥳"
+                ],
+                replies: [
+                    "Birthday cake is a must 😌",
+                    "Good music, good mood 🎶",
+                    "Best answer—full birthday vibes 🥳"
+                ]
+            }
+        ];
+
+        let questionIndex = 0;
+        let answered = false;
+
+        const quizCount = document.getElementById("quizCount");
+        const quizQuestion = document.getElementById("quizQuestion");
+        const quizOptions = document.getElementById("quizOptions");
+        const quizFeedback = document.getElementById("quizFeedback");
+        const quizNextButton = document.getElementById("quizNextBtn");
+        const quizContinueButton =
+            document.getElementById("quizContinueBtn");
+
+        function loadQuestion() {
+            const currentQuestion = quizData[questionIndex];
+
+            answered = false;
+
+            quizCount.textContent =
+                `Question ${questionIndex + 1} / ${quizData.length}`;
+
+            quizQuestion.textContent = currentQuestion.question;
+            quizFeedback.textContent = "";
+            quizOptions.replaceChildren();
+
+            quizNextButton.classList.add("hidden");
+            quizContinueButton.classList.add("hidden");
+
+            currentQuestion.options.forEach((option, optionIndex) => {
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "quiz-option";
+                button.textContent = option;
+
+                button.addEventListener("click", () => {
+                    answerQuestion(optionIndex);
+                });
+
+                quizOptions.appendChild(button);
+            });
+        }
+
+        function answerQuestion(optionIndex) {
+            if (answered) {
+                return;
+            }
+
+            answered = true;
+
+            const currentQuestion = quizData[questionIndex];
+            const optionButtons =
+                quizOptions.querySelectorAll(".quiz-option");
+
+            quizFeedback.textContent =
+                currentQuestion.replies[optionIndex];
+
+            optionButtons.forEach((button, index) => {
+                button.disabled = true;
+
+                if (index === optionIndex) {
+                    button.classList.add("selected");
+                }
+            });
+
+            quizNextButton.textContent =
+                questionIndex === quizData.length - 1
+                    ? "Quiz result dekho 👀"
+                    : "Next question →";
+
+            quizNextButton.classList.remove("hidden");
+        }
+
+        function showQuizResult() {
+            quizCount.textContent = "Result unlocked ✨";
+            quizQuestion.textContent =
+                "Official result: Tanvi is a certified krazyy dost 🏆";
+
+            quizOptions.replaceChildren();
+
+            quizFeedback.textContent =
+                "Answers jo bhi ho, friendship score full marks hai 😄";
+
+            quizNextButton.classList.add("hidden");
+            quizContinueButton.classList.remove("hidden");
+        }
+
+        quizNextButton.addEventListener("click", () => {
+            if (!answered) {
+                return;
+            }
+
+            if (questionIndex < quizData.length - 1) {
+                questionIndex++;
+                loadQuestion();
+            } else {
+                showQuizResult();
+            }
+        });
+
+        loadQuestion();
+
+
+        // Gentle sparkles on the final page; no confetti
+        let sparkleTimer = null;
+
+        function addSparkle() {
+            const container = document.querySelector(".container");
+            const sparkle = document.createElement("span");
+
+            sparkle.className = "sparkle";
+            sparkle.style.left = `${5 + Math.random() * 90}%`;
+            sparkle.style.top = `${20 + Math.random() * 65}%`;
+
+            container.appendChild(sparkle);
+
+            window.setTimeout(() => {
+                sparkle.remove();
+            }, 1600);
+        }
+
+        function startSparkles() {
+            if (sparkleTimer !== null) {
+                return;
+            }
+
+            sparkleTimer = window.setInterval(addSparkle, 300);
+        }
+
+        function stopSparkles() {
+            if (sparkleTimer !== null) {
+                window.clearInterval(sparkleTimer);
+                sparkleTimer = null;
+            }
+        }
+    </script>
+
+</body>
+</html>
